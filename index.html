@@ -129,6 +129,7 @@ $('pe').onclick=function(){draft=quick.slice();rdft();$('pb').classList.toggle('
 $('pa').onclick=function(){if(draft.length<12){draft.push('');rdft()}};
 $('ps').onclick=function(){R.child('phr').set(draft.map(function(s){return String(s).trim()}).filter(Boolean).slice(0,12));$('pb').classList.add('hidden')};
 $('lv').onclick=home;
+$('rlv').onclick=home;
 (function(){var t;function d(){clearTimeout(t);t=setTimeout(function(){if(db)db.ref('rooms/'+code+'/rd/'+uid).remove();home()},2000)}function u(){clearTimeout(t)}var e=$('ex');['touchstart','mousedown'].forEach(function(n){e.addEventListener(n,d,{passive:true})});['touchend','touchcancel','mouseup','mouseleave'].forEach(function(n){e.addEventListener(n,u)})})();
 
 /* ---- start ---- */
