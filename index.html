@@ -32,8 +32,12 @@ input[type=text]{font:inherit;font-size:24px;padding:14px;border:1.5px solid var
 <div id="home" class="pg hidden">
  <h1>كلامك يوصل</h1><p>اكتب من جوالك، ويقرأ من تتكلم معه على شاشته بخط كبير، لحظة بلحظة.</p>
  <div id="warn" class="box hidden" style="color:var(--bad)">التطبيق غير مربوط بعد. افتح الملف وألصق إعدادات Firebase (راجع ملف القراءة).</div>
- <button class="btn pri" id="mk">✍️ أنا اللي أكتب (إنشاء غرفة)</button>
+ <button class="btn pri" id="mk">✍️ أنا اللي أكتب (إنشاء غرفة جديدة)</button>
  <button class="btn" id="jn">📺 هذا جهاز القراءة (إدخال الرمز)</button>
+ <div class="box">
+  <input type="text" id="wcin" placeholder="رمز غرفة موجودة للكتابة" maxlength="6" autocapitalize="characters" dir="ltr">
+  <button class="btn" id="wgo">✍️ دخول ككاتب في نفس الغرفة</button>
+ </div>
 </div>
 
 <div id="join" class="pg hidden">
@@ -97,6 +101,7 @@ function rd(){
 
 /* ---- events ---- */
 $('mk').onclick=function(){code=gen();role='w';L.role='w';L.code=code;wr()};
+$('wgo').onclick=function(){var c=$('wcin').value.trim().toUpperCase();if(c.length<4)return;code=c;role='w';L.role='w';L.code=c;wr()};
 $('jn').onclick=function(){show('join')};$('bk').onclick=home;
 $('go').onclick=function(){var c=$('cin').value.trim().toUpperCase();if(c.length<4)return;code=c;role='r';name=$('nin').value.trim()||'جدي';L.role='r';L.code=c;L.nm=name;rd()};
 $('inp').oninput=function(){clearTimeout(tm);tm=setTimeout(push,150)};
