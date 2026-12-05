@@ -1,0 +1,28 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "cur": {
+          ".validate": "newData.hasChildren(['text', 'fs', 'by']) && newData.child('text').isString() && newData.child('text').val().length <= 4000 && newData.child('fs').isNumber() && newData.child('fs').val() >= 32 && newData.child('fs').val() <= 160 && newData.child('by').isString()"
+        },
+        "phr": {
+          ".validate": "newData.hasChildren()"
+        },
+        "rd": {
+          "$uid": {
+            ".validate": "newData.hasChildren(['n']) && newData.child('n').isString() && newData.child('n').val().length <= 30"
+          }
+        }
+      }
+    },
+    "site": {
+      ".read": "auth != null",
+      "banner": {
+        ".write": "auth != null",
+        ".validate": "newData.isString() && newData.val().length <= 300"
+      }
+    }
+  }
+}
