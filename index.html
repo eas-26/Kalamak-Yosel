@@ -5,53 +5,274 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <title>كلامك يوصل</title>
 <style>
-:root{--m:#667085;--l:#d0d5dd;--b:#1d4ed8;--bad:#d92d20;--ok:#12b76a;box-sizing:border-box}
+:root{
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --m:#64748b;
+  --l:#e2e8f0;
+  --b:#1d4ed8;
+  --b2:#2563eb;
+  --soft:#eff6ff;
+  --bad:#dc2626;
+  --ok:#16a34a;
+  box-sizing:border-box;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
-body{background:#f5f7fa;color:#101828;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif}
-body.read{background:#fff;color:#000}.hidden{display:none!important}
-.pg{height:100dvh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:16px;max-width:720px;margin:0 auto;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
-h1{margin:0;font-size:28px}h2{margin:0;font-size:20px}p{margin:0;color:var(--m)}
-.btn{font:inherit;font-size:19px;font-weight:700;min-height:54px;border:1.5px solid var(--l);background:#fff;color:#101828;border-radius:14px;padding:8px 12px;box-shadow:0 1px 2px rgba(16,24,40,.05);cursor:pointer}
-.btn.sm{min-height:44px;font-size:16px}.btn:active{transform:scale(.98)}.pri{background:var(--b);border-color:var(--b);color:#fff}.red{color:var(--bad);border-color:#fda29b;background:#fff5f4}
-input[type=text],input[type=password]{font:inherit;font-size:22px;padding:12px 14px;border:1.5px solid var(--l);border-radius:14px;width:100%;text-align:center;background:#fff}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d0d5dd}.dot.on{background:var(--ok)}
-.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--l);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--m)}
-.pill.live{color:#067647;border-color:#a6f4c5;background:#ecfdf3;font-weight:700}.pill.err{color:var(--bad);border-color:#fda29b}
-#inp{flex:1;min-height:130px;font:inherit;font-size:28px;line-height:1.6;padding:16px 18px;border:1.5px solid var(--l);border-radius:20px;resize:none;outline:none}
+body{
+  background:radial-gradient(circle at top,#eef4ff 0%,var(--bg) 55%);
+  color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+}
+body.read{background:#fff;color:#000}
+.hidden{display:none!important}
+
+.pg{
+  min-height:100dvh;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding:16px;
+  max-width:680px;
+  margin:0 auto;
+  padding-top:calc(16px + env(safe-area-inset-top,0px));
+  padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:38px;
+}
+.brand-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--b);
+  background:var(--soft);
+  border:1px solid #dbeafe;
+  padding:5px 12px;
+  border-radius:999px;
+}
+.adm-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font:inherit;
+  font-size:13px;
+  font-weight:700;
+  color:#334155;
+  background:#fff;
+  border:1px solid var(--l);
+  padding:6px 12px;
+  border-radius:999px;
+  cursor:pointer;
+  box-shadow:0 1px 2px rgba(15,23,42,.04);
+  transition:.15s ease;
+}
+.adm-chip:hover{border-color:#cbd5e1;background:#f8fafc}
+.adm-chip:active{transform:scale(.97)}
+
+.hero{
+  background:var(--card);
+  border:1px solid var(--l);
+  border-radius:24px;
+  padding:22px 20px;
+  box-shadow:0 10px 25px -12px rgba(15,23,42,.08);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+h1{margin:0;font-size:30px;letter-spacing:-0.3px;color:var(--ink)}
+h2{margin:0;font-size:19px;color:var(--ink)}
+p{margin:0;color:var(--m);font-size:15px;line-height:1.6}
+
+.actions{display:flex;flex-direction:column;gap:12px;margin-top:2px}
+
+.btn{
+  font:inherit;
+  font-size:18px;
+  font-weight:700;
+  min-height:58px;
+  border:1.5px solid var(--l);
+  background:var(--card);
+  color:var(--ink);
+  border-radius:18px;
+  padding:12px 16px;
+  box-shadow:0 4px 12px -6px rgba(15,23,42,.08);
+  cursor:pointer;
+  transition:.15s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.btn:hover{border-color:#cbd5e1;background:#fafcff}
+.btn.sm{min-height:46px;font-size:15px;border-radius:14px}
+.btn:active{transform:scale(.98)}
+.pri{
+  background:linear-gradient(135deg,var(--b2),var(--b));
+  border-color:var(--b);
+  color:#fff;
+  box-shadow:0 10px 20px -8px rgba(29,78,216,.45);
+}
+.pri:hover{background:linear-gradient(135deg,#1d4ed8,#1e40af)}
+.red{
+  color:var(--bad);
+  border-color:#fecaca;
+  background:#fef2f2;
+  box-shadow:none;
+}
+
+input[type=text],input[type=password]{
+  font:inherit;
+  font-size:22px;
+  padding:13px 16px;
+  border:1.5px solid var(--l);
+  border-radius:16px;
+  width:100%;
+  text-align:center;
+  background:#fff;
+  color:var(--ink);
+  outline:none;
+  transition:.15s ease;
+}
+input:focus{
+  border-color:var(--b);
+  box-shadow:0 0 0 4px rgba(29,78,216,.12);
+}
+
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#cbd5e1}
+.dot.on{background:var(--ok);box-shadow:0 0 0 3px rgba(22,163,74,.16)}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:#fff;
+  border:1px solid var(--l);
+  border-radius:999px;
+  padding:7px 14px;
+  font-size:13px;
+  color:var(--m);
+}
+.pill.live{color:#15803d;border-color:#bbf7d0;background:#f0fdf4;font-weight:700}
+.pill.err{color:var(--bad);border-color:#fecaca;background:#fef2f2}
+
+#inp{
+  flex:1;
+  min-height:140px;
+  font:inherit;
+  font-size:27px;
+  line-height:1.65;
+  padding:16px 18px;
+  border:1.5px solid var(--l);
+  border-radius:22px;
+  resize:none;
+  outline:none;
+  background:#fff;
+  color:var(--ink);
+  box-shadow:0 6px 18px -10px rgba(15,23,42,.08);
+}
 #inp:focus{border-color:var(--b);box-shadow:0 0 0 4px rgba(29,78,216,.12)}
-#qk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#qk .btn{font-size:17px;background:#eef2ff;border-color:#c7d2fe;color:#1e3a8a}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.box{background:#fff;border:1.5px solid var(--l);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.notice{background:#eff6ff;border:1.5px solid #bfdbfe;color:#1e3a8a;border-radius:14px;padding:12px;font-size:16px;font-weight:600}
-.msg-ok{color:#067647;font-size:14px;font-weight:700}.msg-err{color:var(--bad);font-size:14px;font-weight:700}
-.prow{display:flex;gap:8px}.prow input{flex:1;font:inherit;font-size:18px;padding:10px;border:1.5px solid var(--l);border-radius:12px;min-width:0}
-#msg{flex:1;overflow-y:auto;padding:28px 32px;font-size:var(--fs,64px);line-height:1.6;font-weight:700;white-space:pre-wrap;word-break:break-word}
-#msg.e{color:#d5d8de;font-weight:400}#reader{height:100dvh;display:flex;flex-direction:column;position:relative}
+
+#qk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#qk .btn{
+  min-height:48px;
+  font-size:16px;
+  background:#eef2ff;
+  border-color:#c7d2fe;
+  color:#1e3a8a;
+  border-radius:14px;
+  box-shadow:none;
+}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{
+  background:var(--card);
+  border:1px solid var(--l);
+  border-radius:20px;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  box-shadow:0 6px 18px -12px rgba(15,23,42,.07);
+}
+.notice{
+  background:linear-gradient(135deg,#eff6ff,#f5f3ff);
+  border:1px solid #bfdbfe;
+  color:#1e3a8a;
+  border-radius:18px;
+  padding:14px 16px;
+  font-size:15px;
+  line-height:1.6;
+  font-weight:600;
+}
+.msg-ok{color:#15803d;font-size:14px;font-weight:700}
+.msg-err{color:var(--bad);font-size:14px;font-weight:700}
+.prow{display:flex;gap:8px}
+.prow input{flex:1;font:inherit;font-size:18px;padding:10px;border:1.5px solid var(--l);border-radius:12px;min-width:0}
+
+#msg{
+  flex:1;
+  overflow-y:auto;
+  padding:32px;
+  font-size:var(--fs,64px);
+  line-height:1.6;
+  font-weight:700;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+#msg.e{color:#cbd5e1;font-weight:400}
+#reader{height:100dvh;display:flex;flex-direction:column;position:relative}
 #ex{position:absolute;top:0;left:0;right:0;height:64px}
-#rlv{text-align:center;color:var(--m);font-size:14px;padding:10px;margin-top:auto;cursor:pointer}
-#rerr{text-align:center;color:#98a2b3;padding:6px}
+#rlv{text-align:center;color:var(--m);font-size:14px;padding:12px;margin-top:auto;cursor:pointer}
+#rerr{text-align:center;color:#94a3b8;padding:6px}
 </style></head><body>
 
 <div id="home" class="pg hidden">
- <h1>كلامك يوصل</h1><p>اكتب من جوالك، ويقرأ من تتكلم معه على شاشته بخط كبير، لحظة بلحظة.</p>
+ <div class="topbar">
+  <span class="brand-tag">⚡ تواصل لحظي</span>
+  <button class="adm-chip" id="admBtn">🔐 إدارة الصفحة</button>
+ </div>
+
+ <div class="hero">
+  <h1>كلامك يوصل</h1>
+  <p>اكتب من جوالك، ويقرأ من تتكلم معه على شاشته بخط كبير، لحظة بلحظة.</p>
+ </div>
+
  <div id="siteBanner" class="notice hidden"></div>
  <div id="warn" class="box hidden" style="color:var(--bad)">التطبيق غير مربوط بعد. افتح الملف وألصق إعدادات Firebase (راجع ملف القراءة).</div>
- <button class="btn pri" id="mk">✍️ أنا اللي أكتب (إنشاء غرفة)</button>
- <button class="btn" id="jn">📺 هذا جهاز القراءة (إدخال الرمز)</button>
- <button class="btn sm" id="admBtn">🔐 إدارة الصفحة</button>
+
+ <div class="actions">
+  <button class="btn pri" id="mk">✍️ أنا اللي أكتب (إنشاء غرفة)</button>
+  <button class="btn" id="jn">📺 هذا جهاز القراءة (إدخال الرمز)</button>
+ </div>
 </div>
 
 <div id="join" class="pg hidden">
- <h1>جهاز القراءة</h1><p>اكتب الرمز الظاهر عند الشخص اللي يكتب.</p>
- <input type="text" id="cin" placeholder="الرمز" maxlength="6" autocapitalize="characters" dir="ltr">
- <input type="text" id="nin" placeholder="الاسم (مثال: جدي)" maxlength="20">
- <button class="btn pri" id="go">ابدأ القراءة</button><button class="btn" id="bk">رجوع</button>
+ <div class="hero">
+  <h1>جهاز القراءة</h1>
+  <p>اكتب الرمز الظاهر عند الشخص اللي يكتب.</p>
+ </div>
+ <div class="box">
+  <input type="text" id="cin" placeholder="الرمز" maxlength="6" autocapitalize="characters" dir="ltr">
+  <input type="text" id="nin" placeholder="الاسم (مثال: جدي)" maxlength="20">
+ </div>
+ <button class="btn pri" id="go">ابدأ القراءة</button>
+ <button class="btn" id="bk">رجوع</button>
 </div>
 
 <div id="adminGate" class="pg hidden">
- <h1>إدارة الصفحة</h1>
- <p id="gateDesc">تحقق من صلاحية الإدارة أو عيّن رقماً سرياً لأول مرة.</p>
+ <div class="hero">
+  <h1>إدارة الصفحة</h1>
+  <p id="gateDesc">تحقق من صلاحية الإدارة أو عيّن رقماً سرياً لأول مرة.</p>
+ </div>
 
  <div id="setupBox" class="box hidden">
   <h2>تعيين رقم سري جديد</h2>
@@ -73,8 +294,10 @@ input[type=text],input[type=password]{font:inherit;font-size:22px;padding:12px 1
 </div>
 
 <div id="adminPanel" class="pg hidden">
- <h1>لوحة تحكم الصفحة</h1>
- <p>إدارة تنبيهات الصفحة والرقم السري من هذا الجهاز.</p>
+ <div class="hero">
+  <h1>لوحة تحكم الصفحة</h1>
+  <p>إدارة تنبيهات الصفحة والرقم السري من هذا الجهاز.</p>
+ </div>
 
  <div class="box">
   <h2>رسالة / تنبيه في الصفحة الرئيسية</h2>
@@ -98,18 +321,20 @@ input[type=text],input[type=password]{font:inherit;font-size:22px;padding:12px 1
 </div>
 
 <div id="writer" class="pg hidden">
- <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-  <span class="pill" id="st"><span class="dot" id="wd"></span><span id="stt">جاري الاتصال…</span></span>
-  <span class="pill" id="who"><span class="dot" id="rd"></span><span id="wt">ما أحد يقرأ الآن</span></span>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+   <span class="pill" id="st"><span class="dot" id="wd"></span><span id="stt">جاري الاتصال…</span></span>
+   <span class="pill" id="who"><span class="dot" id="rd"></span><span id="wt">ما أحد يقرأ الآن</span></span>
+  </div>
+  <span class="pill">رمز الغرفة: <b id="rc" dir="ltr" style="font-size:18px;color:#0f172a"></b></span>
  </div>
- <div class="pill" style="align-self:flex-start">رمز الغرفة: <b id="rc" dir="ltr" style="font-size:20px;color:#101828"></b></div>
  <textarea id="inp" placeholder="اكتب هنا…"></textarea>
- <div style="display:flex;justify-content:space-between;color:var(--m);font-size:14px"><span>كلمات سريعة</span><a id="pe" style="color:var(--b)">✏️ تعديل</a></div>
+ <div style="display:flex;justify-content:space-between;color:var(--m);font-size:14px"><span>كلمات سريعة</span><a id="pe" style="color:var(--b);font-weight:700;cursor:pointer">✏️ تعديل</a></div>
  <div id="qk"></div>
  <div id="pb" class="box hidden"><div id="pl"></div><div class="g2"><button class="btn" id="pa">+ إضافة</button><button class="btn pri" id="ps">حفظ</button></div></div>
  <div id="fb" class="box hidden"><div>حجم الخط عند القارئ: <b id="fv">64</b></div><input type="range" id="fr" min="32" max="160" step="4" value="64"></div>
  <div class="g2"><button class="btn red" id="clr">🗑️ مسح الشاشة</button><button class="btn" id="fg">⚙️ حجم الخط</button></div>
- <a id="lv" style="text-align:center;color:var(--m);font-size:14px">تغيير الدور / الغرفة</a>
+ <a id="lv" style="text-align:center;color:var(--m);font-size:14px;cursor:pointer">تغيير الدور / الغرفة</a>
 </div>
 
 <div id="reader" class="hidden">
@@ -226,7 +451,7 @@ $('chgPinBtn').onclick=function(){
   s.textContent='تمت إزالة الرقم السري ✓';s.className='msg-ok';s.classList.remove('hidden');
   return;
  }
- if(nxt.length<4){s.textContent='الرقم السري الجديد يجب أن يكون 4 خانات أو أكثر.';s.className='msg-err';s.classList.remove('hidden');return}
+ if(nxt.length<4){s.textContent='الرقم السري الجديد يجب أن يكون 4 خانات أو أكثر.';s.classList.remove('hidden');s.className='msg-err';return}
  L.adminPin=nxt;
  $('curPinInp').value='';$('chgPinInp').value='';
  s.textContent='تم تحديث الرقم السري بنجاح ✓';s.className='msg-ok';s.classList.remove('hidden');
