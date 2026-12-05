@@ -17,7 +17,6 @@
   --rose:#964f63;
   --peach:#dfa486;
   --peach-soft:#fdf1ea;
-  --gold:#c79256;
   --bad:#b91c1c;
   --ok:#15803d;
   box-sizing:border-box;
@@ -81,10 +80,7 @@ body.read{background:#fff;color:#000}
   box-shadow:0 4px 12px -6px rgba(92,18,38,0.22);
   transition:all .18s ease;
 }
-.adm-chip:hover{
-  background:var(--peach-soft);
-  border-color:var(--rose);
-}
+.adm-chip:hover{background:var(--peach-soft);border-color:var(--rose)}
 .adm-chip:active{transform:scale(.97)}
 
 .hero{
@@ -131,10 +127,7 @@ p{margin:0;color:var(--m);font-size:15px;line-height:1.65}
   justify-content:center;
   gap:8px;
 }
-.btn:hover{
-  border-color:var(--rose);
-  background:#fffaf6;
-}
+.btn:hover{border-color:var(--rose);background:#fffaf6}
 .btn.sm{min-height:46px;font-size:15px;border-radius:14px}
 .btn:active{transform:scale(.98)}
 .pri{
@@ -143,15 +136,20 @@ p{margin:0;color:var(--m);font-size:15px;line-height:1.65}
   color:#fff;
   box-shadow:0 14px 26px -10px rgba(92,18,38,0.48);
 }
-.pri:hover{
-  background:linear-gradient(135deg,#a6596f 0%,var(--wine) 65%,#2b0510 100%);
+.pri:hover{background:linear-gradient(135deg,#a6596f 0%,var(--wine) 65%,#2b0510 100%)}
+.red{color:var(--bad);border-color:#f3c4c4;background:#fff6f6;box-shadow:none}
+.linkbtn{
+  background:none;
+  border:none;
+  font:inherit;
+  font-size:14px;
+  font-weight:700;
+  color:var(--m);
+  padding:8px;
+  cursor:pointer;
+  text-align:center;
 }
-.red{
-  color:var(--bad);
-  border-color:#f3c4c4;
-  background:#fff6f6;
-  box-shadow:none;
-}
+.linkbtn.accent{color:var(--wine);padding:0}
 
 input[type=text],input[type=password]{
   font:inherit;
@@ -166,10 +164,7 @@ input[type=text],input[type=password]{
   outline:none;
   transition:all .16s ease;
 }
-input:focus{
-  border-color:var(--rose);
-  box-shadow:0 0 0 4px rgba(150,79,99,0.16);
-}
+input:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(150,79,99,0.16)}
 
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#d6c3ba}
 .dot.on{background:var(--ok);box-shadow:0 0 0 3px rgba(21,128,61,0.18)}
@@ -202,10 +197,7 @@ input:focus{
   color:var(--ink);
   box-shadow:0 10px 24px -14px rgba(58,7,21,0.18);
 }
-#inp:focus{
-  border-color:var(--wine);
-  box-shadow:0 0 0 4px rgba(92,18,38,0.14);
-}
+#inp:focus{border-color:var(--wine);box-shadow:0 0 0 4px rgba(92,18,38,0.14)}
 
 #qk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #qk .btn{
@@ -217,10 +209,7 @@ input:focus{
   border-radius:14px;
   box-shadow:none;
 }
-#qk .btn:hover{
-  background:#fae3d5;
-  border-color:var(--peach);
-}
+#qk .btn:hover{background:#fae3d5;border-color:var(--peach)}
 
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .box{
@@ -263,22 +252,25 @@ input:focus{
 #msg.e{color:#d6c3ba;font-weight:400}
 #reader{height:100dvh;display:flex;flex-direction:column;position:relative}
 #ex{position:absolute;top:0;left:0;right:0;height:64px}
-#rlv{text-align:center;color:var(--m);font-size:14px;padding:12px;margin-top:auto;cursor:pointer}
+#rlv{margin-top:auto;padding:12px}
 #rerr{text-align:center;color:#9e858c;padding:6px}
 </style></head><body>
 
 <div id="home" class="pg">
  <div class="topbar">
   <span class="brand-title">كلامك يوصل</span>
-  <button class="adm-chip" id="admBtn">🔐 إدارة الصفحة</button>
+  <button type="button" class="adm-chip" id="admBtn">🔐 إدارة الصفحة</button>
  </div>
 
  <div id="siteBanner" class="notice hidden"></div>
- <div id="warn" class="box hidden" style="color:var(--bad)">التطبيق غير مربوط بعد. افتح الملف وألصق إعدادات Firebase (راجع ملف القراءة).</div>
+ <div id="warnBox" class="box hidden">
+  <div id="warn" class="msg-err"></div>
+  <button type="button" class="btn sm" id="retryBtn">إعادة المحاولة</button>
+ </div>
 
  <div class="actions">
-  <button class="btn pri" id="mk">✍️ أنا اللي أكتب (إنشاء غرفة)</button>
-  <button class="btn" id="jn">📺 هذا جهاز القراءة</button>
+  <button type="button" class="btn pri" id="mk">✍️ أنا اللي أكتب (إنشاء غرفة)</button>
+  <button type="button" class="btn" id="jn">📺 هذا جهاز القراءة</button>
  </div>
 </div>
 
@@ -291,47 +283,46 @@ input:focus{
   <input type="text" id="cin" placeholder="الرمز" maxlength="6" autocapitalize="characters" dir="ltr">
   <input type="text" id="nin" placeholder="الاسم (مثال: جدي)" maxlength="20">
  </div>
- <button class="btn pri" id="go">ابدأ القراءة</button>
- <button class="btn" id="bk">رجوع</button>
+ <button type="button" class="btn pri" id="go">ابدأ القراءة</button>
+ <button type="button" class="btn" id="bk">رجوع</button>
 </div>
 
 <div id="adminGate" class="pg hidden">
  <div class="hero">
   <h1>إدارة الصفحة</h1>
-  <p id="gateDesc">تحقق من صلاحية الإدارة أو عيّن رقماً سرياً لأول مرة.</p>
+  <p id="gateDesc"></p>
  </div>
 
  <div id="setupBox" class="box hidden">
   <h2>تعيين رقم سري جديد</h2>
-  <p>اختر رقماً سرياً سهلاً عليك (4 أحرف أو أرقام على الأقل).</p>
   <input type="password" id="newPin1" placeholder="الرقم السري الجديد" dir="ltr">
   <input type="password" id="newPin2" placeholder="تأكيد الرقم السري" dir="ltr">
-  <button class="btn pri" id="saveNewPin">حفظ الرقم السري والدخول</button>
+  <button type="button" class="btn pri" id="saveNewPin">حفظ الرقم السري والدخول</button>
   <div id="setupMsg" class="msg-err hidden"></div>
  </div>
 
  <div id="loginBox" class="box hidden">
   <h2>أدخل الرقم السري</h2>
   <input type="password" id="loginPin" placeholder="الرقم السري" dir="ltr">
-  <button class="btn pri" id="doLogin">دخول للإدارة</button>
+  <button type="button" class="btn pri" id="doLogin">دخول للإدارة</button>
+  <button type="button" class="linkbtn" id="resetPinBtn">نسيت الرقم السري / إعادة ضبط</button>
   <div id="loginMsg" class="msg-err hidden"></div>
  </div>
 
- <button class="btn" id="gateBack">رجوع للرئيسية</button>
+ <button type="button" class="btn" id="gateBack">رجوع للرئيسية</button>
 </div>
 
 <div id="adminPanel" class="pg hidden">
  <div class="hero">
   <h1>لوحة تحكم الصفحة</h1>
-  <p>إدارة تنبيهات الصفحة والرقم السري من هذا الجهاز.</p>
  </div>
 
  <div class="box">
   <h2>رسالة / تنبيه في الصفحة الرئيسية</h2>
   <input type="text" id="bannerInp" placeholder="مثال: أهلاً بكم في كلامك يوصل">
   <div class="g2">
-   <button class="btn pri sm" id="saveBanner">حفظ الرسالة</button>
-   <button class="btn red sm" id="clearBanner">إخفاء الرسالة</button>
+   <button type="button" class="btn pri sm" id="saveBanner">حفظ الرسالة</button>
+   <button type="button" class="btn red sm" id="clearBanner">إخفاء الرسالة</button>
   </div>
   <div id="bannerStatus" class="msg-ok hidden"></div>
  </div>
@@ -339,12 +330,12 @@ input:focus{
  <div class="box">
   <h2>تغيير أو إزالة الرقم السري</h2>
   <input type="password" id="curPinInp" placeholder="الرقم السري الحالي" dir="ltr">
-  <input type="password" id="chgPinInp" placeholder="الرقم السري الجديد (أو اتركه فارغاً للإزالة)" dir="ltr">
-  <button class="btn sm" id="chgPinBtn">تحديث الرقم السري</button>
+  <input type="password" id="chgPinInp" placeholder="الرقم السري الجديد (أو فارغ للإزالة)" dir="ltr">
+  <button type="button" class="btn sm" id="chgPinBtn">تحديث الرقم السري</button>
   <div id="pinStatus" class="hidden"></div>
  </div>
 
- <button class="btn" id="panelClose">خروج من لوحة الإدارة</button>
+ <button type="button" class="btn" id="panelClose">خروج من لوحة الإدارة</button>
 </div>
 
 <div id="writer" class="pg hidden">
@@ -355,170 +346,251 @@ input:focus{
   </div>
   <span class="pill">رمز الغرفة: <b id="rc" dir="ltr" style="font-size:18px;color:var(--wine)"></b></span>
  </div>
- <textarea id="inp" placeholder="اكتب هنا…"></textarea>
- <div style="display:flex;justify-content:space-between;color:var(--m);font-size:14px"><span>كلمات سريعة</span><a id="pe" style="color:var(--wine);font-weight:700;cursor:pointer">✏️ تعديل</a></div>
+ <textarea id="inp" placeholder="اكتب هنا…" aria-label="نص الرسالة"></textarea>
+ <div style="display:flex;justify-content:space-between;align-items:center;color:var(--m);font-size:14px">
+  <span>كلمات سريعة</span>
+  <button type="button" class="linkbtn accent" id="pe">✏️ تعديل</button>
+ </div>
  <div id="qk"></div>
- <div id="pb" class="box hidden"><div id="pl"></div><div class="g2"><button class="btn" id="pa">+ إضافة</button><button class="btn pri" id="ps">حفظ</button></div></div>
- <div id="fb" class="box hidden"><div>حجم الخط عند القارئ: <b id="fv">64</b></div><input type="range" id="fr" min="32" max="160" step="4" value="64"></div>
- <div class="g2"><button class="btn red" id="clr">🗑️ مسح الشاشة</button><button class="btn" id="fg">⚙️ حجم الخط</button></div>
- <a id="lv" style="text-align:center;color:var(--m);font-size:14px;cursor:pointer">تغيير الدور / الغرفة</a>
+ <div id="pb" class="box hidden"><div id="pl"></div><div class="g2"><button type="button" class="btn" id="pa">+ إضافة</button><button type="button" class="btn pri" id="ps">حفظ</button></div></div>
+ <div id="fb" class="box hidden"><div>حجم الخط عند القارئ: <b id="fv">64</b></div><input type="range" id="fr" min="32" max="160" step="4" value="64" aria-label="حجم الخط"></div>
+ <div class="g2"><button type="button" class="btn red" id="clr">🗑️ مسح الشاشة</button><button type="button" class="btn" id="fg">⚙️ حجم الخط</button></div>
+ <button type="button" class="linkbtn" id="lv">تغيير الدور / الغرفة</button>
 </div>
 
 <div id="reader" class="hidden">
  <div id="ex"></div>
  <div id="msg" class="e">…</div>
  <div id="rerr" class="hidden">لا يوجد اتصال بالإنترنت</div>
- <a id="rlv">تغيير الدور / الغرفة</a>
+ <button type="button" class="linkbtn" id="rlv">تغيير الدور / الغرفة</button>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-// ====== إعدادات Firebase الخاصة بالمشروع ======
 var CFG={apiKey:"AIzaSyBdFeecCjcHhRNpQD1PejHb9bKWmiqzHns",authDomain:"grandpa-d154a.firebaseapp.com",databaseURL:"https://grandpa-d154a-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"grandpa-d154a",appId:"1:519769816264:web:cfeeb9ccd9cb7e4faf79fd"};
-// =============================================
-var $=function(i){return document.getElementById(i)},L=localStorage;
+var $=function(i){return document.getElementById(i)};
 var DEF=['تمام','لحظة','أنا جاي','الأكل جاهز','تبي شي؟','الله يسلمك'];
-var role=L.role||'',code=L.code||'',name=L.nm||'',db,uid,R,fs=64,quick=DEF,last,tm,draft=[];
 var PAGES=['home','join','adminGate','adminPanel','writer','reader'];
+var S={role:'',code:'',name:'',db:null,uid:'',R:null,fs:64,quick:DEF,last:'',tm:null,draft:[]};
+
+function getS(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+function setS(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}}
+function gen(){var s='',a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(var i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
+function showWarn(txt){$('warn').textContent=txt;$('warnBox').classList.toggle('hidden',!txt)}
 
 function renderBanner(){
- var b=$('siteBanner'),txt=(L.siteBanner||'').trim();
- if(txt){b.textContent=txt;b.classList.remove('hidden')}else{b.textContent='';b.classList.add('hidden')}
+ var b=$('siteBanner'),txt=getS('siteBanner').trim();
+ b.textContent=txt;
+ b.classList.toggle('hidden',!txt);
 }
 function show(id){
  PAGES.forEach(function(x){$(x).classList.toggle('hidden',x!==id)});
  document.body.className=id==='reader'?'read':'';
  if(id==='home')renderBanner();
 }
-function off(){if(R){R.child('cur').off();R.child('phr').off();R.child('rd').off()}db&&db.ref('.info/connected').off()}
-function home(){off();role='';code='';L.role='';L.code='';show('home')}
-function gen(){var s='',a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(var i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
-function data(s){return s.val()}
+function leaveRoom(){
+ if(S.db&&S.code&&S.uid){try{S.db.ref('rooms/'+S.code+'/rd/'+S.uid).remove()}catch(e){}}
+ if(S.R){S.R.child('cur').off();S.R.child('phr').off();S.R.child('rd').off()}
+ if(S.db)S.db.ref('.info/connected').off();
+ S.R=null;S.last='';
+}
+function home(){
+ leaveRoom();
+ S.role='';S.code='';
+ setS('role','');setS('code','');
+ show('home');
+}
 
-/* ---- admin lock & panel ---- */
 function openAdmin(){
  $('setupMsg').classList.add('hidden');$('loginMsg').classList.add('hidden');
  $('newPin1').value='';$('newPin2').value='';$('loginPin').value='';
- var hasPin=!!L.adminPin;
+ var hasPin=!!getS('adminPin');
  $('setupBox').classList.toggle('hidden',hasPin);
  $('loginBox').classList.toggle('hidden',!hasPin);
- $('gateDesc').textContent=hasPin?'أدخل الرقم السري لفتح لوحة الإدارة.':'لم يتم تعيين رقم سري بعد؛ عيّن رقماً سرياً الآن لتبدأ.';
+ $('gateDesc').textContent=hasPin?'أدخل الرقم السري لفتح لوحة الإدارة.':'عيّن رقماً سرياً الآن.';
  show('adminGate');
 }
 function openPanel(){
- $('bannerInp').value=L.siteBanner||'';
+ $('bannerInp').value=getS('siteBanner');
  $('curPinInp').value='';$('chgPinInp').value='';
  $('bannerStatus').classList.add('hidden');$('pinStatus').classList.add('hidden');
  show('adminPanel');
 }
 
-/* ---- writer ---- */
-function rq(){var q=$('qk');q.innerHTML='';quick.forEach(function(w){var b=document.createElement('button');b.className='btn';b.textContent=w;b.onclick=function(){var i=$('inp');i.value=(i.value?i.value+' ':'')+w;push();i.focus()};q.appendChild(b)})}
-function rdft(){var l=$('pl');l.innerHTML='';draft.forEach(function(w,i){var r=document.createElement('div');r.className='prow';var e=document.createElement('input');e.value=w;e.maxLength=30;e.oninput=function(){draft[i]=e.value};var x=document.createElement('button');x.className='btn red';x.textContent='✕';x.onclick=function(){draft.splice(i,1);rdft()};r.appendChild(e);r.appendChild(x);l.appendChild(r)})}
-function push(){var t=$('inp').value,k=t+'|'+fs;if(!R||k===last)return;last=k;R.child('cur').set({text:t,fs:fs,by:uid}).then(function(){$('stt').textContent='وصل ✓'}).catch(function(){last=null;$('stt').textContent='فشل الإرسال';$('st').className='pill err'})}
+function rq(){
+ var q=$('qk');q.innerHTML='';
+ S.quick.forEach(function(w){
+  var b=document.createElement('button');
+  b.type='button';b.className='btn';b.textContent=w;
+  b.onclick=function(){var i=$('inp');i.value=(i.value?i.value+' ':'')+w;push();i.focus()};
+  q.appendChild(b);
+ });
+}
+function rdft(){
+ var l=$('pl');l.innerHTML='';
+ S.draft.forEach(function(w,i){
+  var r=document.createElement('div');r.className='prow';
+  var e=document.createElement('input');e.value=w;e.maxLength=30;e.oninput=function(){S.draft[i]=e.value};
+  var x=document.createElement('button');x.type='button';x.className='btn red';x.textContent='✕';
+  x.onclick=function(){S.draft.splice(i,1);rdft()};
+  r.appendChild(e);r.appendChild(x);l.appendChild(r);
+ });
+}
+function push(){
+ var t=$('inp').value.slice(0,4000),k=t+'|'+S.fs;
+ if(!S.R||!S.uid||k===S.last)return;
+ S.last=k;
+ S.R.child('cur').set({text:t,fs:S.fs,by:S.uid}).then(function(){
+  $('stt').textContent='وصل ✓';$('st').className='pill';
+ }).catch(function(){
+  S.last='';$('stt').textContent='فشل الإرسال';$('st').className='pill err';
+ });
+}
 function wr(){
- show('writer');$('rc').textContent=code;quick=DEF;rq();
- if(!db){$('stt').textContent='جاري الربط…';return}
- R=db.ref('rooms/'+code);
- db.ref('.info/connected').on('value',function(s){var on=s.val();$('wd').className='dot'+(on?' on':'');$('stt').textContent=on?'متصل':'غير متصل';$('st').className='pill'+(on?'':' err')});
- R.child('cur').on('value',function(s){var d=data(s);if(!d||d.by===uid)return;fs=d.fs||64;$('fv').textContent=fs;$('fr').value=fs;if(document.activeElement!==$('inp'))$('inp').value=d.text||'';last=$('inp').value+'|'+fs});
- R.child('phr').on('value',function(s){var d=data(s);if(d&&d.length){quick=d;rq()}});
- R.child('rd').on('value',function(s){var d=data(s)||{},n=Object.keys(d).map(function(k){return d[k].n}).filter(Boolean),on=n.length>0;$('who').className='pill'+(on?' live':'');$('rd').className='dot'+(on?' on':'');$('wt').textContent=on?n.join('، ')+' يقرأ الآن':'ما أحد يقرأ الآن'})}
-
-/* ---- reader ---- */
+ show('writer');$('rc').textContent=S.code;S.quick=DEF;rq();
+ if(!S.db||!S.uid){$('stt').textContent='جاري الربط…';return}
+ S.R=S.db.ref('rooms/'+S.code);
+ S.db.ref('.info/connected').on('value',function(s){
+  var on=!!s.val();
+  $('wd').className='dot'+(on?' on':'');
+  $('stt').textContent=on?'متصل':'غير متصل';
+  $('st').className='pill'+(on?'':' err');
+ });
+ S.R.child('cur').on('value',function(s){
+  var d=s.val();if(!d||d.by===S.uid)return;
+  S.fs=d.fs||64;$('fv').textContent=S.fs;$('fr').value=S.fs;
+  if(document.activeElement!==$('inp'))$('inp').value=d.text||'';
+  S.last=$('inp').value+'|'+S.fs;
+ });
+ S.R.child('phr').on('value',function(s){var d=s.val();if(d&&d.length){S.quick=d;rq()}});
+ S.R.child('rd').on('value',function(s){
+  var d=s.val()||{},n=Object.keys(d).map(function(k){return d[k].n}).filter(Boolean),on=n.length>0;
+  $('who').className='pill'+(on?' live':'');
+  $('rd').className='dot'+(on?' on':'');
+  $('wt').textContent=on?n.join('، ')+' يقرأ الآن':'ما أحد يقرأ الآن';
+ });
+}
 function rd(){
  show('reader');
- if(!db){$('rerr').classList.remove('hidden');return}
- R=db.ref('rooms/'+code);var me=uid?R.child('rd/'+uid):null;
+ if(!S.db||!S.uid){$('rerr').classList.remove('hidden');return}
+ S.R=S.db.ref('rooms/'+S.code);
+ var me=S.R.child('rd/'+S.uid);
  try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(function(){})}catch(e){}
- db.ref('.info/connected').on('value',function(s){var on=s.val();$('rerr').classList.toggle('hidden',!!on);if(on&&me){me.onDisconnect().remove();me.set({n:name||'جدي'})}});
- R.child('cur').on('value',function(s){var d=data(s),t=d&&d.text||'',m=$('msg');document.documentElement.style.setProperty('--fs',((d&&d.fs)||64)+'px');m.textContent=t.trim()?t:'…';m.className=t.trim()?'':'e';m.scrollTop=m.scrollHeight})}
+ S.db.ref('.info/connected').on('value',function(s){
+  var on=!!s.val();
+  $('rerr').classList.toggle('hidden',on);
+  if(on){me.onDisconnect().remove();me.set({n:(S.name||'جدي').slice(0,20)})}
+ });
+ S.R.child('cur').on('value',function(s){
+  var d=s.val(),t=d&&d.text||'',m=$('msg');
+  document.documentElement.style.setProperty('--fs',((d&&d.fs)||64)+'px');
+  m.textContent=t.trim()?t:'…';
+  m.className=t.trim()?'':'e';
+  m.scrollTop=m.scrollHeight;
+ });
+}
 
-/* ---- events ---- */
-$('mk').onclick=function(){code=gen();role='w';L.role='w';L.code=code;wr()};
-$('jn').onclick=function(){show('join')};$('bk').onclick=home;
+function initFirebase(){
+ showWarn('');
+ try{
+  if(typeof firebase==='undefined'){showWarn('تعذر تحميل Firebase.');return}
+  if(!firebase.apps.length)firebase.initializeApp(CFG);
+  S.db=firebase.database();
+  firebase.auth().signInAnonymously().then(function(u){
+   S.uid=u.user.uid;
+   showWarn('');
+   if(S.role==='w'&&S.code)wr();
+   else if(S.role==='r'&&S.code)rd();
+  }).catch(function(err){
+   showWarn('تعذر الاتصال: '+(err&&err.message?err.message:'خطأ شبكة'));
+  });
+ }catch(e){
+  showWarn('خطأ: '+e.message);
+ }
+}
+
+$('mk').onclick=function(){S.code=gen();S.role='w';setS('role','w');setS('code',S.code);wr()};
+$('jn').onclick=function(){show('join')};
+$('bk').onclick=home;
 $('admBtn').onclick=openAdmin;
 $('gateBack').onclick=home;
 $('panelClose').onclick=home;
+$('retryBtn').onclick=initFirebase;
 
+$('resetPinBtn').onclick=function(){
+ setS('adminPin','');
+ openAdmin();
+};
 $('saveNewPin').onclick=function(){
  var p1=$('newPin1').value.trim(),p2=$('newPin2').value.trim(),m=$('setupMsg');
  m.classList.add('hidden');
- if(p1.length<4){m.textContent='الرقم السري يجب أن يكون 4 خانات أو أكثر.';m.classList.remove('hidden');return}
- if(p1!==p2){m.textContent='الرقمان السريان غير متطابقين.';m.classList.remove('hidden');return}
- L.adminPin=p1;
+ if(p1.length<4){m.textContent='4 خانات أو أكثر.';m.classList.remove('hidden');return}
+ if(p1!==p2){m.textContent='غير متطابقين.';m.classList.remove('hidden');return}
+ setS('adminPin',p1);
  openPanel();
 };
-
 $('doLogin').onclick=function(){
  var pin=$('loginPin').value.trim(),m=$('loginMsg');
  m.classList.add('hidden');
- if(pin!==(L.adminPin||'')){m.textContent='الرقم السري غير صحيح.';m.classList.remove('hidden');return}
+ if(pin!==getS('adminPin')){m.textContent='الرقم السري غير صحيح.';m.classList.remove('hidden');return}
  openPanel();
 };
-
 $('saveBanner').onclick=function(){
- L.siteBanner=$('bannerInp').value.trim();
+ setS('siteBanner',$('bannerInp').value.trim());
  renderBanner();
- var s=$('bannerStatus');s.textContent='تم حفظ رسالة الصفحة ✓';s.className='msg-ok';s.classList.remove('hidden');
+ var s=$('bannerStatus');s.textContent='تم الحفظ ✓';s.className='msg-ok';s.classList.remove('hidden');
 };
-
 $('clearBanner').onclick=function(){
- L.siteBanner='';$('bannerInp').value='';
+ setS('siteBanner','');$('bannerInp').value='';
  renderBanner();
- var s=$('bannerStatus');s.textContent='تم إخفاء الرسالة ✓';s.className='msg-ok';s.classList.remove('hidden');
+ var s=$('bannerStatus');s.textContent='تم الإخفاء ✓';s.className='msg-ok';s.classList.remove('hidden');
 };
-
 $('chgPinBtn').onclick=function(){
- var cur=$('curPinInp').value.trim(),nxt=$('chgPinInp').value.trim(),s=$('pinStatus');
+ var cur=$('curPinInp').value.trim(),nxt=$('chgPinInp').value.trim(),s=$('pinStatus'),saved=getS('adminPin');
  s.classList.add('hidden');
- if(L.adminPin&&cur!==L.adminPin){s.textContent='الرقم السري الحالي غير صحيح.';s.className='msg-err';s.classList.remove('hidden');return}
+ if(saved&&cur!==saved){s.textContent='الرقم السري الحالي غير صحيح.';s.className='msg-err';s.classList.remove('hidden');return}
  if(!nxt){
-  delete L.adminPin;
+  setS('adminPin','');
   $('curPinInp').value='';$('chgPinInp').value='';
-  s.textContent='تمت إزالة الرقم السري ✓';s.className='msg-ok';s.classList.remove('hidden');
+  s.textContent='تمت الإزالة ✓';s.className='msg-ok';s.classList.remove('hidden');
   return;
  }
- if(nxt.length<4){s.textContent='الرقم السري الجديد يجب أن يكون 4 خانات أو أكثر.';s.className='msg-err';s.classList.remove('hidden');return}
- L.adminPin=nxt;
+ if(nxt.length<4){s.textContent='4 خانات أو أكثر.';s.className='msg-err';s.classList.remove('hidden');return}
+ setS('adminPin',nxt);
  $('curPinInp').value='';$('chgPinInp').value='';
- s.textContent='تم تحديث الرقم السري بنجاح ✓';s.className='msg-ok';s.classList.remove('hidden');
+ s.textContent='تم التحديث ✓';s.className='msg-ok';s.classList.remove('hidden');
 };
 
-$('go').onclick=function(){var c=$('cin').value.trim().toUpperCase();if(c.length<4)return;code=c;role='r';name=$('nin').value.trim()||'جدي';L.role='r';L.code=c;L.nm=name;rd()};
-$('inp').oninput=function(){clearTimeout(tm);tm=setTimeout(push,150)};
+$('go').onclick=function(){
+ var c=$('cin').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(c.length<4)return;
+ S.code=c;S.role='r';S.name=$('nin').value.trim()||'جدي';
+ setS('role','r');setS('code',c);setS('nm',S.name);
+ rd();
+};
+$('inp').oninput=function(){clearTimeout(S.tm);S.tm=setTimeout(push,150)};
 $('clr').onclick=function(){$('inp').value='';push()};
 $('fg').onclick=function(){$('fb').classList.toggle('hidden')};
-$('fr').oninput=function(){fs=parseInt(this.value);$('fv').textContent=fs;clearTimeout(tm);tm=setTimeout(push,200)};
-$('pe').onclick=function(){draft=quick.slice();rdft();$('pb').classList.toggle('hidden')};
-$('pa').onclick=function(){if(draft.length<12){draft.push('');rdft()}};
-$('ps').onclick=function(){if(!R)return;R.child('phr').set(draft.map(function(s){return String(s).trim()}).filter(Boolean).slice(0,12));$('pb').classList.add('hidden')};
+$('fr').oninput=function(){S.fs=parseInt(this.value,10);$('fv').textContent=S.fs;clearTimeout(S.tm);S.tm=setTimeout(push,200)};
+$('pe').onclick=function(){S.draft=S.quick.slice();rdft();$('pb').classList.toggle('hidden')};
+$('pa').onclick=function(){if(S.draft.length<12){S.draft.push('');rdft()}};
+$('ps').onclick=function(){if(!S.R)return;S.R.child('phr').set(S.draft.map(function(x){return String(x).trim().slice(0,30)}).filter(Boolean).slice(0,12));$('pb').classList.add('hidden')};
 $('lv').onclick=home;
-$('rlv').onclick=function(){if(db&&code&&uid)db.ref('rooms/'+code+'/rd/'+uid).remove();home()};
-(function(){var t;function d(){clearTimeout(t);t=setTimeout(function(){if(db&&code&&uid)db.ref('rooms/'+code+'/rd/'+uid).remove();home()},2000)}function u(){clearTimeout(t)}var e=$('ex');['touchstart','mousedown'].forEach(function(n){e.addEventListener(n,d,{passive:true})});['touchend','touchcancel','mouseup','mouseleave'].forEach(function(n){e.addEventListener(n,u)})})();
+$('rlv').onclick=home;
+(function(){
+ var t,e=$('ex');
+ function d(){clearTimeout(t);t=setTimeout(home,2000)}
+ function u(){clearTimeout(t)}
+ ['touchstart','mousedown'].forEach(function(n){e.addEventListener(n,d,{passive:true})});
+ ['touchend','touchcancel','mouseup','mouseleave'].forEach(function(n){e.addEventListener(n,u)});
+})();
 
-/* ---- start safely ---- */
 renderBanner();
-role='';code='';L.role='';L.code='';
+setS('role','');setS('code','');
 show('home');
-
-try{
- if(typeof firebase!=='undefined'&&CFG.apiKey!=='PASTE'){
-  firebase.initializeApp(CFG);
-  db=firebase.database();
-  firebase.auth().signInAnonymously().then(function(u){
-   uid=u.user.uid;
-  }).catch(function(err){
-   $('warn').textContent='خطأ Firebase: '+(err&&err.message?err.message:'تعذر الاتصال');
-   $('warn').classList.remove('hidden');
-  });
- }
-}catch(e){
- $('warn').textContent='خطأ في الكود: '+e.message;
- $('warn').classList.remove('hidden');
-}
+initFirebase();
 
 if('serviceWorker' in navigator){
  navigator.serviceWorker.getRegistrations().then(function(rs){
