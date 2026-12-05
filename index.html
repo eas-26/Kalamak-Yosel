@@ -10,11 +10,11 @@
 html,body{height:100%;margin:0}
 body{background:#f5f7fa;color:#101828;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif}
 body.read{background:#fff;color:#000}.hidden{display:none!important}
-.pg{height:100dvh;display:flex;flex-direction:column;gap:12px;padding:16px;max-width:720px;margin:0 auto;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
-h1{margin:0;font-size:28px}p{margin:0;color:var(--m)}
-.btn{font:inherit;font-size:19px;font-weight:700;min-height:54px;border:1.5px solid var(--l);background:#fff;color:#101828;border-radius:14px;padding:8px 12px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
-.btn:active{transform:scale(.98)}.pri{background:var(--b);border-color:var(--b);color:#fff}.red{color:var(--bad);border-color:#fda29b;background:#fff5f4}
-input[type=text]{font:inherit;font-size:24px;padding:14px;border:1.5px solid var(--l);border-radius:14px;width:100%;text-align:center}
+.pg{height:100dvh;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:16px;max-width:720px;margin:0 auto;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+h1{margin:0;font-size:28px}h2{margin:0;font-size:20px}p{margin:0;color:var(--m)}
+.btn{font:inherit;font-size:19px;font-weight:700;min-height:54px;border:1.5px solid var(--l);background:#fff;color:#101828;border-radius:14px;padding:8px 12px;box-shadow:0 1px 2px rgba(16,24,40,.05);cursor:pointer}
+.btn.sm{min-height:44px;font-size:16px}.btn:active{transform:scale(.98)}.pri{background:var(--b);border-color:var(--b);color:#fff}.red{color:var(--bad);border-color:#fda29b;background:#fff5f4}
+input[type=text],input[type=password]{font:inherit;font-size:22px;padding:12px 14px;border:1.5px solid var(--l);border-radius:14px;width:100%;text-align:center;background:#fff}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d0d5dd}.dot.on{background:var(--ok)}
 .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--l);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--m)}
 .pill.live{color:#067647;border-color:#a6f4c5;background:#ecfdf3;font-weight:700}.pill.err{color:var(--bad);border-color:#fda29b}
@@ -23,26 +23,23 @@ input[type=text]{font:inherit;font-size:24px;padding:14px;border:1.5px solid var
 #qk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#qk .btn{font-size:17px;background:#eef2ff;border-color:#c7d2fe;color:#1e3a8a}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .box{background:#fff;border:1.5px solid var(--l);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.notice{background:#eff6ff;border:1.5px solid #bfdbfe;color:#1e3a8a;border-radius:14px;padding:12px;font-size:16px;font-weight:600}
+.msg-ok{color:#067647;font-size:14px;font-weight:700}.msg-err{color:var(--bad);font-size:14px;font-weight:700}
 .prow{display:flex;gap:8px}.prow input{flex:1;font:inherit;font-size:18px;padding:10px;border:1.5px solid var(--l);border-radius:12px;min-width:0}
 #msg{flex:1;overflow-y:auto;padding:28px 32px;font-size:var(--fs,64px);line-height:1.6;font-weight:700;white-space:pre-wrap;word-break:break-word}
 #msg.e{color:#d5d8de;font-weight:400}#reader{height:100dvh;display:flex;flex-direction:column;position:relative}
 #ex{position:absolute;top:0;left:0;right:0;height:64px}
-#rlv{
- text-align:center;
- color:var(--m);
- font-size:14px;
- padding:10px;
- margin-top:auto;
- cursor:pointer;
-}
+#rlv{text-align:center;color:var(--m);font-size:14px;padding:10px;margin-top:auto;cursor:pointer}
 #rerr{text-align:center;color:#98a2b3;padding:6px}
 </style></head><body>
 
 <div id="home" class="pg hidden">
  <h1>كلامك يوصل</h1><p>اكتب من جوالك، ويقرأ من تتكلم معه على شاشته بخط كبير، لحظة بلحظة.</p>
+ <div id="siteBanner" class="notice hidden"></div>
  <div id="warn" class="box hidden" style="color:var(--bad)">التطبيق غير مربوط بعد. افتح الملف وألصق إعدادات Firebase (راجع ملف القراءة).</div>
  <button class="btn pri" id="mk">✍️ أنا اللي أكتب (إنشاء غرفة)</button>
  <button class="btn" id="jn">📺 هذا جهاز القراءة (إدخال الرمز)</button>
+ <button class="btn sm" id="admBtn">🔐 إدارة الصفحة</button>
 </div>
 
 <div id="join" class="pg hidden">
@@ -50,6 +47,54 @@ input[type=text]{font:inherit;font-size:24px;padding:14px;border:1.5px solid var
  <input type="text" id="cin" placeholder="الرمز" maxlength="6" autocapitalize="characters" dir="ltr">
  <input type="text" id="nin" placeholder="الاسم (مثال: جدي)" maxlength="20">
  <button class="btn pri" id="go">ابدأ القراءة</button><button class="btn" id="bk">رجوع</button>
+</div>
+
+<div id="adminGate" class="pg hidden">
+ <h1>إدارة الصفحة</h1>
+ <p id="gateDesc">تحقق من صلاحية الإدارة أو عيّن رقماً سرياً لأول مرة.</p>
+
+ <div id="setupBox" class="box hidden">
+  <h2>تعيين رقم سري جديد</h2>
+  <p>اختر رقماً سرياً سهلاً عليك (4 أحرف أو أرقام على الأقل).</p>
+  <input type="password" id="newPin1" placeholder="الرقم السري الجديد" dir="ltr">
+  <input type="password" id="newPin2" placeholder="تأكيد الرقم السري" dir="ltr">
+  <button class="btn pri" id="saveNewPin">حفظ الرقم السري والدخول</button>
+  <div id="setupMsg" class="msg-err hidden"></div>
+ </div>
+
+ <div id="loginBox" class="box hidden">
+  <h2>أدخل الرقم السري</h2>
+  <input type="password" id="loginPin" placeholder="الرقم السري" dir="ltr">
+  <button class="btn pri" id="doLogin">دخول للإدارة</button>
+  <div id="loginMsg" class="msg-err hidden"></div>
+ </div>
+
+ <button class="btn" id="gateBack">رجوع للرئيسية</button>
+</div>
+
+<div id="adminPanel" class="pg hidden">
+ <h1>لوحة تحكم الصفحة</h1>
+ <p>إدارة تنبيهات الصفحة والرقم السري من هذا الجهاز.</p>
+
+ <div class="box">
+  <h2>رسالة / تنبيه في الصفحة الرئيسية</h2>
+  <input type="text" id="bannerInp" placeholder="مثال: أهلاً بكم في كلامك يوصل">
+  <div class="g2">
+   <button class="btn pri sm" id="saveBanner">حفظ الرسالة</button>
+   <button class="btn red sm" id="clearBanner">إخفاء الرسالة</button>
+  </div>
+  <div id="bannerStatus" class="msg-ok hidden"></div>
+ </div>
+
+ <div class="box">
+  <h2>تغيير أو إزالة الرقم السري</h2>
+  <input type="password" id="curPinInp" placeholder="الرقم السري الحالي" dir="ltr">
+  <input type="password" id="chgPinInp" placeholder="الرقم السري الجديد (أو اتركه فارغاً للإزالة)" dir="ltr">
+  <button class="btn sm" id="chgPinBtn">تحديث الرقم السري</button>
+  <div id="pinStatus" class="hidden"></div>
+ </div>
+
+ <button class="btn" id="panelClose">خروج من لوحة الإدارة</button>
 </div>
 
 <div id="writer" class="pg hidden">
@@ -78,18 +123,45 @@ input[type=text]{font:inherit;font-size:24px;padding:14px;border:1.5px solid var
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-// ====== الصق هنا إعدادات Firebase (راجع ملف README) ======
+// ====== إعدادات Firebase الخاصة بالمشروع ======
 var CFG={apiKey:"AIzaSyBdFeecCjcHhRNpQD1PejHb9bKWmiqzHns",authDomain:"grandpa-d154a.firebaseapp.com",databaseURL:"https://grandpa-d154a-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"grandpa-d154a",appId:"1:519769816264:web:cfeeb9ccd9cb7e4faf79fd"};
-// =========================================================
+// =============================================
 var $=function(i){return document.getElementById(i)},L=localStorage;
 var DEF=['تمام','لحظة','أنا جاي','الأكل جاهز','تبي شي؟','الله يسلمك'];
 var role=L.role||'',code=L.code||'',name=L.nm||'',db,uid,R,fs=64,quick=DEF,last,tm,draft=[];
-function show(id){['home','join','writer','reader'].forEach(function(x){$(x).classList.toggle('hidden',x!==id)});document.body.className=id==='reader'?'read':''}
+var PAGES=['home','join','adminGate','adminPanel','writer','reader'];
+
+function renderBanner(){
+ var b=$('siteBanner'),txt=(L.siteBanner||'').trim();
+ if(txt){b.textContent=txt;b.classList.remove('hidden')}else{b.textContent='';b.classList.add('hidden')}
+}
+function show(id){
+ PAGES.forEach(function(x){$(x).classList.toggle('hidden',x!==id)});
+ document.body.className=id==='reader'?'read':'';
+ if(id==='home')renderBanner();
+}
 function off(){if(R){R.child('cur').off();R.child('phr').off();R.child('rd').off()}db&&db.ref('.info/connected').off()}
 function home(){off();role='';code='';L.role='';L.code='';show('home')}
 function route(){role==='w'&&code?wr():role==='r'&&code?rd():show('home')}
 function gen(){var s='',a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(var i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
 function data(s){return s.val()}
+
+/* ---- admin lock & panel ---- */
+function openAdmin(){
+ $('setupMsg').classList.add('hidden');$('loginMsg').classList.add('hidden');
+ $('newPin1').value='';$('newPin2').value='';$('loginPin').value='';
+ var hasPin=!!L.adminPin;
+ $('setupBox').classList.toggle('hidden',hasPin);
+ $('loginBox').classList.toggle('hidden',!hasPin);
+ $('gateDesc').textContent=hasPin?'أدخل الرقم السري لفتح لوحة الإدارة.':'لم يتم تعيين رقم سري بعد؛ عيّن رقماً سرياً الآن لتبدأ.';
+ show('adminGate');
+}
+function openPanel(){
+ $('bannerInp').value=L.siteBanner||'';
+ $('curPinInp').value='';$('chgPinInp').value='';
+ $('bannerStatus').classList.add('hidden');$('pinStatus').classList.add('hidden');
+ show('adminPanel');
+}
 
 /* ---- writer ---- */
 function rq(){var q=$('qk');q.innerHTML='';quick.forEach(function(w){var b=document.createElement('button');b.className='btn';b.textContent=w;b.onclick=function(){var i=$('inp');i.value=(i.value?i.value+' ':'')+w;push();i.focus()};q.appendChild(b)})}
@@ -112,6 +184,54 @@ function rd(){
 /* ---- events ---- */
 $('mk').onclick=function(){code=gen();role='w';L.role='w';L.code=code;wr()};
 $('jn').onclick=function(){show('join')};$('bk').onclick=home;
+$('admBtn').onclick=openAdmin;
+$('gateBack').onclick=home;
+$('panelClose').onclick=home;
+
+$('saveNewPin').onclick=function(){
+ var p1=$('newPin1').value.trim(),p2=$('newPin2').value.trim(),m=$('setupMsg');
+ m.classList.add('hidden');
+ if(p1.length<4){m.textContent='الرقم السري يجب أن يكون 4 خانات أو أكثر.';m.classList.remove('hidden');return}
+ if(p1!==p2){m.textContent='الرقمان السريان غير متطابقين.';m.classList.remove('hidden');return}
+ L.adminPin=p1;
+ openPanel();
+};
+
+$('doLogin').onclick=function(){
+ var pin=$('loginPin').value.trim(),m=$('loginMsg');
+ m.classList.add('hidden');
+ if(pin!==(L.adminPin||'')){m.textContent='الرقم السري غير صحيح.';m.classList.remove('hidden');return}
+ openPanel();
+};
+
+$('saveBanner').onclick=function(){
+ L.siteBanner=$('bannerInp').value.trim();
+ renderBanner();
+ var s=$('bannerStatus');s.textContent='تم حفظ رسالة الصفحة ✓';s.className='msg-ok';s.classList.remove('hidden');
+};
+
+$('clearBanner').onclick=function(){
+ L.siteBanner='';$('bannerInp').value='';
+ renderBanner();
+ var s=$('bannerStatus');s.textContent='تم إخفاء الرسالة ✓';s.className='msg-ok';s.classList.remove('hidden');
+};
+
+$('chgPinBtn').onclick=function(){
+ var cur=$('curPinInp').value.trim(),nxt=$('chgPinInp').value.trim(),s=$('pinStatus');
+ s.classList.add('hidden');
+ if(L.adminPin&&cur!==L.adminPin){s.textContent='الرقم السري الحالي غير صحيح.';s.className='msg-err';s.classList.remove('hidden');return}
+ if(!nxt){
+  delete L.adminPin;
+  $('curPinInp').value='';$('chgPinInp').value='';
+  s.textContent='تمت إزالة الرقم السري ✓';s.className='msg-ok';s.classList.remove('hidden');
+  return;
+ }
+ if(nxt.length<4){s.textContent='الرقم السري الجديد يجب أن يكون 4 خانات أو أكثر.';s.className='msg-err';s.classList.remove('hidden');return}
+ L.adminPin=nxt;
+ $('curPinInp').value='';$('chgPinInp').value='';
+ s.textContent='تم تحديث الرقم السري بنجاح ✓';s.className='msg-ok';s.classList.remove('hidden');
+};
+
 $('go').onclick=function(){var c=$('cin').value.trim().toUpperCase();if(c.length<4)return;code=c;role='r';name=$('nin').value.trim()||'جدي';L.role='r';L.code=c;L.nm=name;rd()};
 $('inp').oninput=function(){clearTimeout(tm);tm=setTimeout(push,150)};
 $('clr').onclick=function(){$('inp').value='';push()};
@@ -121,10 +241,11 @@ $('pe').onclick=function(){draft=quick.slice();rdft();$('pb').classList.toggle('
 $('pa').onclick=function(){if(draft.length<12){draft.push('');rdft()}};
 $('ps').onclick=function(){R.child('phr').set(draft.map(function(s){return String(s).trim()}).filter(Boolean).slice(0,12));$('pb').classList.add('hidden')};
 $('lv').onclick=home;
-$('rlv').onclick=home;
+$('rlv').onclick=function(){if(db&&code&&uid)db.ref('rooms/'+code+'/rd/'+uid).remove();home()};
 (function(){var t;function d(){clearTimeout(t);t=setTimeout(function(){if(db)db.ref('rooms/'+code+'/rd/'+uid).remove();home()},2000)}function u(){clearTimeout(t)}var e=$('ex');['touchstart','mousedown'].forEach(function(n){e.addEventListener(n,d,{passive:true})});['touchend','touchcancel','mouseup','mouseleave'].forEach(function(n){e.addEventListener(n,u)})})();
 
 /* ---- start ---- */
+renderBanner();
 if(CFG.apiKey==='PASTE'){show('home');$('warn').classList.remove('hidden')}
 else{firebase.initializeApp(CFG);db=firebase.database();
  firebase.auth().signInAnonymously().then(function(u){uid=u.user.uid;route()}).catch(function(){show('home');$('warn').textContent='تعذر الاتصال. تأكد من الإنترنت وإعدادات Firebase.';$('warn').classList.remove('hidden')})}
